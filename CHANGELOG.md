@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.0](https://github.com/wlad031/common-python/releases/tag/v0.6.0)
+
+### Added
+- Synchronous Telegram Bot API client with safe error reporting and rate-limit handling.
+- Tiny Tiny RSS API client with authentication and expired-session renewal.
+- Shared Textual table presentation, column state, and configurable table TUI support.
+
 ## [0.5.2](https://github.com/wlad031/common-python/releases/tag/v0.5.2)
 
 ### Added

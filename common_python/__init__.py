@@ -14,9 +14,15 @@ from .prometheus import (
     escape_label,
     render_labels,
 )
+from .telegram import Telegram, TelegramError
+from .ttrss import TTRSSClient, TTRSSError
 
 __all__ = [
     "HttpRequestError",
+    "Telegram",
+    "TelegramError",
+    "TTRSSClient",
+    "TTRSSError",
     "config_dir",
     "find_config_path",
     "keybindings",

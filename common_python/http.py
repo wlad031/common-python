@@ -2,6 +2,7 @@ import json
 import ssl
 import urllib.error
 import urllib.request
+from http.client import HTTPException
 from typing import Any
 
 
@@ -39,5 +40,7 @@ def request_json(
         urllib.error.HTTPError,
         TimeoutError,
         ValueError,
+        HTTPException,
+        RecursionError,
     ) as exc:
         raise HttpRequestError(f"{method} {url} failed: {exc}") from exc
