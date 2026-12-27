@@ -10,15 +10,15 @@ Small, dependency-light utilities for personal Python services. Keep shared modu
 Pin consumers to a release tag:
 
 ```bash
-uv add "common-python @ git+https://github.com/wlad031/common-python.git@v0.6.0"
+uv add "common-python @ git+https://github.com/wlad031/common-python.git@v0.7.0"
 ```
 
 Core install has no third-party dependencies. Optional features:
 
 ```bash
-uv add "common-python[flask] @ git+https://github.com/wlad031/common-python.git@v0.6.0"
-uv add "common-python[lua] @ git+https://github.com/wlad031/common-python.git@v0.6.0"
-uv add "common-python[config] @ git+https://github.com/wlad031/common-python.git@v0.6.0"
+uv add "common-python[flask] @ git+https://github.com/wlad031/common-python.git@v0.7.0"
+uv add "common-python[lua] @ git+https://github.com/wlad031/common-python.git@v0.7.0"
+uv add "common-python[config] @ git+https://github.com/wlad031/common-python.git@v0.7.0"
 ```
 
 ## XDG app config and TUI keys
@@ -69,9 +69,13 @@ keeps the token-bearing URL out of raised `TelegramError` messages. It does not
 implement user authorization or persistent delivery state.
 
 `TTRSSClient(base_url, username, password).call(operation, **params)` logs in
-on demand and retries once when the session has expired. Feed selection,
-pagination policy and application-specific article handling belong to the
-consumer. These synchronous clients are intended for one thread at a time.
+on demand and retries once when the session has expired. `get_feeds_page()`
+and `get_headlines_page()` accept caller-selected categories, paging and API
+options. `iter_feeds()` iterates distinct feed pages and detects stalled
+pagination. `get_article()` retrieves TT-RSS content, and `mark_read()` updates
+its status. Consumers choose reconciliation and delivery policies; TT-RSS
+pagination does not guarantee a consistent snapshot during concurrent changes.
+These synchronous clients are intended for one thread at a time.
 
 ## Development
 

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.0](https://github.com/wlad031/common-python/releases/tag/v0.7.0)
+
+### Added
+- Parameterized TT-RSS feed and headline pages, safe feed iteration, article retrieval, and mark-as-read operations.
+
 ## [0.6.0](https://github.com/wlad031/common-python/releases/tag/v0.6.0)
 
 ### Added
