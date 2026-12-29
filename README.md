@@ -10,15 +10,15 @@ Small, dependency-light utilities for personal Python services. Keep shared modu
 Pin consumers to a release tag:
 
 ```bash
-uv add "common-python @ git+https://github.com/wlad031/common-python.git@v0.7.0"
+uv add "common-python @ git+https://github.com/wlad031/common-python.git@v0.8.0"
 ```
 
 Core install has no third-party dependencies. Optional features:
 
 ```bash
-uv add "common-python[flask] @ git+https://github.com/wlad031/common-python.git@v0.7.0"
-uv add "common-python[lua] @ git+https://github.com/wlad031/common-python.git@v0.7.0"
-uv add "common-python[config] @ git+https://github.com/wlad031/common-python.git@v0.7.0"
+uv add "common-python[flask] @ git+https://github.com/wlad031/common-python.git@v0.8.0"
+uv add "common-python[lua] @ git+https://github.com/wlad031/common-python.git@v0.8.0"
+uv add "common-python[config] @ git+https://github.com/wlad031/common-python.git@v0.8.0"
 ```
 
 ## XDG app config and TUI keys
@@ -63,7 +63,8 @@ class MyApp(CommonApp):
 ## API clients
 
 `Telegram(token).call(method, **payload)` performs Bot API calls. `send()`
-accepts optional inline-keyboard rows and Telegram message entities; `answer()`
+accepts optional inline-keyboard rows and Telegram message entities; `send_photo()`
+sends a photo by URL or file ID; `answer()`
 acknowledges callback queries. The client handles Telegram rate limits and
 keeps the token-bearing URL out of raised `TelegramError` messages. It does not
 implement user authorization or persistent delivery state.

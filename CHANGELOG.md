@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.0](https://github.com/wlad031/common-python/releases/tag/v0.8.0)
+
+### Added
+- Telegram photo sending with the same client-side throttling as text messages.
+
 ## [0.7.0](https://github.com/wlad031/common-python/releases/tag/v0.7.0)
 
 ### Added

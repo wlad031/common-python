@@ -165,10 +165,6 @@ class Telegram:
         *,
         entities: list[dict] | None = None,
     ) -> Any:
-        # Telegram recommends no more than one message per second in one chat.
-        delay = self._last_send + 1.0 - time.monotonic()
-        if delay > 0:
-            time.sleep(delay)
         payload: dict[str, Any] = {
             "chat_id": chat_id,
             "text": text,
@@ -178,7 +174,18 @@ class Telegram:
             payload["reply_markup"] = {"inline_keyboard": keyboard}
         if entities:
             payload["entities"] = entities
-        result = self.call("sendMessage", **payload)
+        return self._send_message("sendMessage", payload)
+
+    def send_photo(self, chat_id: int, photo: str) -> Any:
+        """Send a photo by Telegram file ID or URL, sharing message throttling."""
+        return self._send_message("sendPhoto", {"chat_id": chat_id, "photo": photo})
+
+    def _send_message(self, method: str, payload: dict[str, Any]) -> Any:
+        # Telegram recommends no more than one message per second in one chat.
+        delay = self._last_send + 1.0 - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        result = self.call(method, **payload)
         self._last_send = time.monotonic()
         return result
 

@@ -34,6 +34,30 @@ class TelegramTest(unittest.TestCase):
         self.assertEqual(payload["reply_markup"], {"inline_keyboard": keyboard})
         self.assertNotIn("parse_mode", payload)
 
+    def test_photo_and_text_share_send_throttling(self):
+        clock = [100.0]
+
+        def sleep(seconds):
+            clock[0] += seconds
+
+        with (
+            patch(
+                "common_python.telegram.time.monotonic", side_effect=lambda: clock[0]
+            ),
+            patch("common_python.telegram.time.sleep", side_effect=sleep) as waited,
+            patch(
+                "common_python.telegram.request_json",
+                return_value={"ok": True, "result": 1},
+            ) as request,
+        ):
+            client = Telegram("secret")
+            client.send(123, "text")
+            client.send_photo(123, "https://example.test/photo.jpg")
+        waited.assert_called_once_with(1.0)
+        self.assertTrue(request.call_args.args[0].endswith("/sendPhoto"))
+        self.assertEqual(request.call_args.kwargs["payload"], {
+            "chat_id": 123, "photo": "https://example.test/photo.jpg"})
+
     def test_retries_rate_limit_and_waits_for_retry_after(self):
         clock = [100.0]
 
