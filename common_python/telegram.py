@@ -176,9 +176,24 @@ class Telegram:
             payload["entities"] = entities
         return self._send_message("sendMessage", payload)
 
-    def send_photo(self, chat_id: int, photo: str) -> Any:
-        """Send a photo by Telegram file ID or URL, sharing message throttling."""
-        return self._send_message("sendPhoto", {"chat_id": chat_id, "photo": photo})
+    def send_photo(
+        self,
+        chat_id: int,
+        photo: str,
+        *,
+        caption: str | None = None,
+        keyboard: list[list[dict]] | None = None,
+        entities: list[dict] | None = None,
+    ) -> Any:
+        """Send a photo by file ID or URL, optionally with a caption and keyboard."""
+        payload: dict[str, Any] = {"chat_id": chat_id, "photo": photo}
+        if caption is not None:
+            payload["caption"] = caption
+        if keyboard:
+            payload["reply_markup"] = {"inline_keyboard": keyboard}
+        if entities:
+            payload["caption_entities"] = entities
+        return self._send_message("sendPhoto", payload)
 
     def _send_message(self, method: str, payload: dict[str, Any]) -> Any:
         # Telegram recommends no more than one message per second in one chat.

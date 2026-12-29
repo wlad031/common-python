@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.0](https://github.com/wlad031/common-python/releases/tag/v0.9.0)
+
+### Added
+- Optional captions, caption entities and inline keyboards for Telegram photos.
+
 ## [0.8.0](https://github.com/wlad031/common-python/releases/tag/v0.8.0)
 
 ### Added

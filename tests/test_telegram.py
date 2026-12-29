@@ -58,6 +58,27 @@ class TelegramTest(unittest.TestCase):
         self.assertEqual(request.call_args.kwargs["payload"], {
             "chat_id": 123, "photo": "https://example.test/photo.jpg"})
 
+    def test_photo_caption_keyboard_and_entities(self):
+        keyboard = [[{"text": "Read", "callback_data": "read:42"}]]
+        entities = [{"type": "bold", "offset": 0, "length": 4}]
+        with (
+            patch("common_python.telegram.time.monotonic", return_value=100),
+            patch(
+                "common_python.telegram.request_json", return_value={"ok": True}
+            ) as request,
+        ):
+            Telegram("secret").send_photo(
+                123, "https://example.test/a.jpg", caption="text",
+                keyboard=keyboard, entities=entities,
+            )
+        self.assertEqual(request.call_args.kwargs["payload"], {
+            "chat_id": 123,
+            "photo": "https://example.test/a.jpg",
+            "caption": "text",
+            "reply_markup": {"inline_keyboard": keyboard},
+            "caption_entities": entities,
+        })
+
     def test_retries_rate_limit_and_waits_for_retry_after(self):
         clock = [100.0]
 
